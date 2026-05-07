@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://7iech2orsy13"]
+
+[ext_resource type="Script" uid="uid://b6t31xve7fjsj" path="res://Scenes/opponent.gd" id="1_modcp"]
+
+[sub_resource type="Gradient" id="Gradient_cvnsp"]
+colors = PackedColorArray(0.7647059, 0.1254902, 0.1882353, 1, 0.7647059, 0.1254902, 0.1882353, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6t5aa"]
+gradient = SubResource("Gradient_cvnsp")
+width = 20
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0iea"]
+size = Vector2(16, 196)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+size = Vector2(20, 190)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
+size = Vector2(20, 5)
+
+[node name="Opponent" type="CharacterBody2D" unique_id=184419048 groups=["Opponent"]]
+collision_mask = 2
+script = ExtResource("1_modcp")
+
+[node name="OppTexture" type="TextureRect" parent="." unique_id=695723387 groups=["Opponent"]]
+offset_left = -10.0
+offset_top = -100.0
+offset_right = 10.0
+offset_bottom = 100.0
+texture = SubResource("GradientTexture1D_6t5aa")
+metadata/_edit_use_anchors_ = true
+
+[node name="OppCollisionShape" type="CollisionShape2D" parent="." unique_id=1969997576 groups=["Opponent"]]
+shape = SubResource("RectangleShape2D_v0iea")
+
+[node name="OppBallDetectorMid" type="Area2D" parent="." unique_id=275544468 groups=["Opponent"]]
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OppBallDetectorMid" unique_id=368720065 groups=["Opponent"]]
+shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="OppBallDetectorTop" type="Area2D" parent="." unique_id=364649258 groups=["Opponent"]]
+position = Vector2(0, -97)
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OppBallDetectorTop" unique_id=647536592 groups=["Opponent"]]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6t5aa")
+
+[node name="OppBallDetectorBottom" type="Area2D" parent="." unique_id=2038245843 groups=["Opponent"]]
+position = Vector2(0, 97)
+collision_mask = 9
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="OppBallDetectorBottom" unique_id=44667716 groups=["Opponent"]]
+shape = SubResource("RectangleShape2D_6t5aa")
+
+[connection signal="body_entered" from="OppBallDetectorMid" to="." method="_on_opp_ball_detector_mid_body_entered"]
+[connection signal="body_entered" from="OppBallDetectorTop" to="." method="_on_opp_ball_detector_top_body_entered"]
+[connection signal="body_entered" from="OppBallDetectorBottom" to="." method="_on_opp_ball_detector_bottom_body_entered"]

@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dvwjl1amch5ln"]
+
+[ext_resource type="Script" uid="uid://dkd2vrsuftx1s" path="res://Scenes/level.gd" id="1_81xng"]
+[ext_resource type="PackedScene" uid="uid://ecesxoemidh8" path="res://Scenes/player.tscn" id="1_tumq0"]
+[ext_resource type="PackedScene" uid="uid://7iech2orsy13" path="res://Scenes/opponent.tscn" id="2_6phgx"]
+[ext_resource type="PackedScene" uid="uid://bjxbpho2ahqqd" path="res://Scenes/ball.tscn" id="2_k5f4k"]
+[ext_resource type="PackedScene" uid="uid://drhyv3ld85b7k" path="res://Scenes/ui.tscn" id="5_wqkje"]
+
+[sub_resource type="Gradient" id="Gradient_51e2h"]
+colors = PackedColorArray(0.105882354, 0.105882354, 0.105882354, 1, 0.10747976, 0.10747973, 0.10747973, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tumq0"]
+gradient = SubResource("Gradient_51e2h")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tumq0"]
+size = Vector2(1280, 20)
+
+[sub_resource type="Gradient" id="Gradient_81xng"]
+colors = PackedColorArray(0.29219002, 0.29219005, 0.29219002, 1, 0.29411766, 0.29411766, 0.29411766, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wqkje"]
+gradient = SubResource("Gradient_81xng")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6phgx"]
+size = Vector2(20, 800)
+
+[node name="Level" type="Node2D" unique_id=547123737]
+script = ExtResource("1_81xng")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1428128925]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_vertical = 0
+texture = SubResource("GradientTexture1D_tumq0")
+
+[node name="Player" parent="." unique_id=184419048 instance=ExtResource("1_tumq0")]
+position = Vector2(35, 348)
+collision_mask = 10
+
+[node name="Opponent" parent="." unique_id=1369677608 instance=ExtResource("2_6phgx")]
+position = Vector2(1245, 357)
+
+[node name="Ball" parent="." unique_id=2096001554 instance=ExtResource("2_k5f4k")]
+position = Vector2(640, 360)
+
+[node name="Borders" type="Node2D" parent="." unique_id=1385890525 groups=["Borders"]]
+
+[node name="BorderTopStaticBody" type="StaticBody2D" parent="Borders" unique_id=1310225548 groups=["Borders", "ChangeDirectionY"]]
+position = Vector2(0, 80)
+collision_layer = 2
+collision_mask = 0
+
+[node name="BorderTopCollisionShape" type="CollisionShape2D" parent="Borders/BorderTopStaticBody" unique_id=1824459389 groups=["Borders", "ChangeDirectionY"]]
+position = Vector2(640, 0)
+shape = SubResource("RectangleShape2D_tumq0")
+
+[node name="TextureRect" type="TextureRect" parent="Borders/BorderTopStaticBody/BorderTopCollisionShape" unique_id=406582316]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -640.0
+offset_right = 641.0
+offset_bottom = 9.0
+grow_horizontal = 2
+texture = SubResource("GradientTexture1D_wqkje")
+
+[node name="BorderBottomStaticBody" type="StaticBody2D" parent="Borders" unique_id=484132568 groups=["Borders", "ChangeDirectionY"]]
+collision_layer = 2
+collision_mask = 0
+
+[node name="BorderBottomCollisionShape" type="CollisionShape2D" parent="Borders/BorderBottomStaticBody" unique_id=22702988 groups=["Borders", "ChangeDirectionY"]]
+position = Vector2(640, 720)
+shape = SubResource("RectangleShape2D_tumq0")
+
+[node name="TextureRect2" type="TextureRect" parent="Borders/BorderBottomStaticBody/BorderBottomCollisionShape" unique_id=1688778868]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -640.5
+offset_top = -9.0
+offset_right = 640.5
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture1D_wqkje")
+
+[node name="GoalLeftStaticBody" type="StaticBody2D" parent="Borders" unique_id=1412516781 groups=["Goal", "OpponentScore"]]
+position = Vector2(-30, 360)
+collision_layer = 4
+collision_mask = 8
+
+[node name="GoalLeftCollision" type="CollisionShape2D" parent="Borders/GoalLeftStaticBody" unique_id=1909305472 groups=["Goal", "OpponentScore"]]
+shape = SubResource("RectangleShape2D_6phgx")
+
+[node name="GoalRightStaticBody" type="StaticBody2D" parent="Borders" unique_id=1127717292 groups=["Goal", "PlayerScore"]]
+position = Vector2(1310, 360)
+collision_layer = 4
+collision_mask = 8
+
+[node name="GoalRightCollision" type="CollisionShape2D" parent="Borders/GoalRightStaticBody" unique_id=1505194907 groups=["Goal", "PlayerScore"]]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_6phgx")
+
+[node name="UI" parent="." unique_id=601046952 instance=ExtResource("5_wqkje")]
+
+[connection signal="scored" from="Ball" to="." method="_on_ball_scored"]

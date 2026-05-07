@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://drhyv3ld85b7k"]
+
+[ext_resource type="Script" uid="uid://ccku6qxubstdr" path="res://Scenes/ui.gd" id="1_jxero"]
+
+[node name="UI" type="CanvasLayer" unique_id=601046952 groups=["UI"]]
+script = ExtResource("1_jxero")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=316430397 groups=["UI"]]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -640.0
+offset_right = 640.0
+offset_bottom = 89.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1631524454 groups=["UI"]]
+layout_mode = 2
+alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=356383520 groups=["UI"]]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "0 | 0"
+horizontal_alignment = 1
+vertical_alignment = 2
